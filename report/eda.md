@@ -8,6 +8,7 @@ linestretch: 1.15
 geometry: margin=0.7in
 colorlinks: true
 header-includes:
+  - \renewcommand{\texttt}[1]{\textrm{#1}}
   - \usepackage{float}
   - \floatplacement{figure}{htbp}
   - \usepackage{caption}
@@ -41,7 +42,7 @@ Prediction markets are more and more often quoted as real-time forecasts, but it
 
 # 4. Dataset
 
-I use three public sources that need no API key; `fetch_data.py` caches them as Parquet in `data/raw/`, and a 10-game sample is committed in `data/sample/`. The **Polymarket Gamma API** (`gamma-api.polymarket.com/events`) is the catalog: I page through every closed NBA event and keep each game's moneyline market (1,682 markets). The **CLOB price history** (`clob.polymarket.com/prices-history`) gives the home team's price every minute from one hour before tip-off to four hours after, with a fallback to `data-api.polymarket.com/trades` that only one game needed. **`nba_api`** gives 1,525 games from `LeagueGameFinder` and the live play-by-play (`period`, `clock`, `timeActual`, `scoreHome`, `scoreAway`, `teamTricode`). The scope is the 2025-26 season plus 2026-27 through November 17, 2026.
+I use three public sources that need no API key; `fetch_data.py` caches them as Parquet in `data/raw/`, and a 10-game sample is committed in `data/sample/`. The **Polymarket Gamma API** (gamma-api.polymarket.com/events) is the catalog: I page through every closed NBA event and keep each game's moneyline market (1,682 markets). The **CLOB price history** (clob.polymarket.com/prices-history) gives the home team's price every minute from one hour before tip-off to four hours after, with a fallback to data-api.polymarket.com/trades that only one game needed. **`nba_api`** gives 1,525 games from `LeagueGameFinder` and the live play-by-play (`period`, `clock`, `timeActual`, `scoreHome`, `scoreAway`, `teamTricode`). The scope is the 2025-26 season plus 2026-27 through November 17, 2026.
 
 # 5. Method
 

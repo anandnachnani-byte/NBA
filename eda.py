@@ -203,6 +203,7 @@ def run_reactions(runs, minutes):
         the run ends (Question 2)
       fade_return: return from buying the team that got run on at
         +2 min and selling at +10 min, before the spread (Question 4)
+      entry_price: that team's price at +2 min (the fade entry price)
     """
     by_game = {g: df.set_index('minute_ts')
                for g, df in minutes.groupby('game_id')}
@@ -231,6 +232,7 @@ def run_reactions(runs, minutes):
             'drift': sign * ((vals['m_late'] - vals['m_post'])
                              - (vals['f_late'] - vals['f_post'])),
             'fade_return': (loser_late - loser_post) / loser_post,
+            'entry_price': loser_post,
         })
     return pd.concat([runs.reset_index(drop=True), pd.DataFrame(rows)],
                      axis=1)

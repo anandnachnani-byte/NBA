@@ -21,3 +21,4 @@
 | runs    | fair_reaction    |        55 |           2.5 |
 | runs    | drift            |       113 |           5.1 |
 | runs    | fade_return      |       113 |           5.1 |
+| runs    | entry_price      |         7 |           0.3 |

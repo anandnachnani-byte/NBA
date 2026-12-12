@@ -4,7 +4,7 @@ prices   (433116, 5)
 pbp      (354112, 16)
 joined   (1515, 34)
 minutes  (87035, 14)
-runs     (2202, 19)
+runs     (2202, 20)
 
 === Columns with missing values ===
           column  missing  pct_missing   table  n_rows
@@ -29,6 +29,7 @@ n_minutes_priced      908    59.933993  joined    1515
    fair_reaction       55     2.497729    runs    2202
            drift      113     5.131698    runs    2202
      fade_return      113     5.131698    runs    2202
+     entry_price        7     0.317893    runs    2202
 
 === Seven-number summaries ===
                                 n         mean          std     min          25%          50%          75%           max
