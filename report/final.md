@@ -95,7 +95,7 @@ My exploratory analysis had two jobs: find the problems in the data before they 
 
 ![The market's win probability by score margin and quarter (a) and the reliability of both forecasts on held-out games (b).](figures/fig5_minutes.png){width=90%}
 
-The full seven-number summaries and categorical counts are in the Appendix.
+The full seven-number summaries and categorical counts are in my repository (`results/quantitative_summary.csv` and `results/categorical_counts.csv`).
 
 # 7. Results
 
@@ -203,16 +203,3 @@ Claude (Anthropic's AI assistant) helped write and debug the code and draft this
 - Hong, H., and Stein, J. C. (1999). A unified theory of underreaction, momentum trading, and overreaction in asset markets. *The Journal of Finance*, 54(6), 2143–2184.
 - Miller, J. B., and Sanjurjo, A. (2018). Surprised by the hot hand fallacy? A truth in the law of small numbers. *Econometrica*, 86(6), 2019–2047.
 - Wolfers, J., and Zitzewitz, E. (2004). Prediction markets. *Journal of Economic Perspectives*, 18(2), 107–126.
-
-\newpage
-
-# Appendix
-
-## Seven-number summaries
-
-{{table_quant}}
-Table: Seven-number summaries of the main quantitative variables (letter = source table: A markets, B prices, C play-by-play, D games).
-
-## Categorical counts
-
-{{table_cats_all}}
