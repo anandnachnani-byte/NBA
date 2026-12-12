@@ -4,7 +4,7 @@ subtitle: "CSE 163 Final Project Report"
 author: "Anand Nachnani · <https://github.com/anandnachnani-byte/NBA>"
 date: "December 2026"
 fontsize: 11pt
-linestretch: 1.3
+linestretch: 1.2
 geometry: margin=1in
 colorlinks: true
 header-includes:
@@ -152,13 +152,7 @@ Before any costs, the mean return is $+0.5\%$, with a 95% interval from $-1.5\%$
 
 **Biases and limitations in the data.** The biggest limitation is coverage. Because of the NBA download block, my 607 games are all from October 21, 2025 to January 16, 2026. They include no playoff games, where stakes and attention are highest and overreaction might be stronger, and no late-season games, where tanking teams could change behavior. The games I have are also the most liquid markets on Polymarket, so the results may not hold for thinly traded markets.
 
-**Limitations of the method.**
-
-- **The benchmark is simple.** It knows only the score, the time, and the pregame price. It does not know about fouls, injuries, or lineups, and Question 1 shows that this noise is enough to move the slope from about 0.94 to 0.88. A richer model, for example one with possession and team ratings, would give a sharper test.
-- **One-minute resolution.** Prices are minute snapshots, so a reaction that happens within seconds and one that happens within a minute look the same. My windows (1 minute before to 2 minutes after) were chosen in advance and not tuned, but other windows could give somewhat different numbers.
-- **No real bid-ask spread.** The price history is a last-trade or midpoint series, not the price a bettor could actually get. I show 1- and 2-cent spreads instead of measuring the spread, so Question 4 is an approximation.
-- **The run definition is a choice.** "8-0 within 3 minutes" is common in broadcasting, but it is not the only reasonable definition, and smaller runs may be priced differently.
-- **Multiple testing.** I report four main tests and a few group comparisons. Before writing this report, I also ran an exploratory search of many more patterns (`edge_search.py`), which I kept separate so it could not shape the main tests. Any pattern from that search, like the underdog drift above, should be confirmed on new games before anyone relies on it.
+**Limitations of the method.** The benchmark is simple: it knows only the score, the time, and the pregame price, and Question 1 shows that its noise is enough to move the slope from about 0.94 to 0.88. A richer model with possession and team ratings would give a sharper test. Prices are one-minute snapshots, so a reaction within seconds and one within a minute look the same, and other windows than the ones I fixed in advance could give somewhat different numbers. The price history is a last-trade or midpoint series rather than a price a bettor could actually get, so Question 4 uses assumed 1- and 2-cent spreads instead of a measured one. The run definition (8-0 within 3 minutes) is common in broadcasting but is still a choice, and smaller runs may be priced differently. Finally, I ran an exploratory search of many more patterns (`edge_search.py`) and kept it separate so it could not shape the main tests; any pattern from it, like the underdog drift above, should be confirmed on new games before anyone relies on it.
 
 **How to use these conclusions.** They support the claim that Polymarket NBA prices do not overreact to scoring runs during the regular season. They should not be used to claim the market is efficient for every kind of news, to predict playoff behavior, or to make betting decisions.
 
